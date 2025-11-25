@@ -1,0 +1,10 @@
+^C:\USERS\USER1\DESKTOP\PYBIND11_PROJ\BUILD\CMAKEFILES\9925B173625AB4739B9619570360B731\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/user1/Desktop/pybind11_proj -BC:/Users/user1/Desktop/pybind11_proj/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/user1/Desktop/pybind11_proj/build/mymath.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

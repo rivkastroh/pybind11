@@ -1,0 +1,59 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C++: Run app.py (cppvsdbg)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}\\pybind_venv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/app.py"
+      ],
+      "cwd": "${workspaceFolder}",
+      "environment": [
+        {
+          "name": "PYTHONPATH",
+          "value": "${workspaceFolder}\\build\\Debug;${env:PYTHONPATH}"
+        },
+        {
+          "name": "MYMATH_BREAK",
+          "value": "1"
+        }
+      ],
+      "console": "externalTerminal",
+      "preLaunchTask": "Build mymath (Debug)",
+      "stopAtEntry": false,
+      "symbolSearchPath": "${workspaceFolder}\\build\\Debug",
+      "logging": {
+        "moduleLoad": true
+      },
+      "sourceFileMap": {
+        "C:\\Users\\user1\\Desktop\\pybind11_proj\\src": "${workspaceFolder}\\src"
+      }
+    },
+    {
+      "name": "Python: app.py (venv)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}\\app.py",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": true,
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "C++: Attach to Python process",
+      "type": "cppvsdbg",
+      "request": "attach",
+      "processId": "${command:pickProcess}"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Python + C++ (attach)",
+      "configurations": [
+        "Python: app.py (venv)",
+        "C++: Attach to Python process"
+      ]
+    }
+  ]
+}
